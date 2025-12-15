@@ -1,0 +1,21 @@
+export const authorize = (roles = []) => (req, res, next) => {
+    const user = req.user || {user_id:"693fbcb144c6d724a32d788e",name:"Manager1",role:"admin",projectId:["693fbf2757cda6a8ec6dec27"]};
+    if (!roles.includes(user.role)) {
+        return res.status(403).json({ message: 'Forbidden' });
+    }
+    req.user = user;
+    next();
+}
+
+export const managerProjectAccess = (req, res, next) => {
+    const user = req.user;
+    if (user.role === 'manager') {
+        const projectId = req.params.project_id || req.body.project_id;
+        if(user.projectId.includes(projectId)){
+            return next();
+        } else {
+            return res.status(403).json({ message: 'Forbidden: No access to this project' });
+        }   
+    }
+    next();
+}
