@@ -6,6 +6,7 @@ import defectRoute from './routes/defectRoute.js';
 import User from './models/userModel.js';
 import Project from './models/projectModel.js';
 import Equipment from './models/equipmentModel.js';
+import authRoute from './routes/authRoute.js';
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ const connectDB = async ()=>{
 connectDB();
 
 app.use(defectRoute);
+app.use(authRoute);
 
 app.post('/adduser',(req,res)=>{
     const {name,role,email,isActive} = req.body;
